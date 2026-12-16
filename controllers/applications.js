@@ -4,7 +4,7 @@ const TelegramBot = require("node-telegram-bot-api");
 
 const { BOT_TOKEN, USER_CHAT_ID } = process.env;
 
-const bot = new TelegramBot(BOT_TOKEN, { polling: true });
+const bot = new TelegramBot(BOT_TOKEN);
 
 const addNewApplication = async (req, res) => {
   try {
@@ -20,7 +20,10 @@ const addNewApplication = async (req, res) => {
     });
     res.status(201).json({ message: "Data sent successfully" });
   } catch (error) {
-    throw HttpError(error.response.statusCode, error.response.statusMessage);
+    throw HttpError(
+      error.response?.statusCode ?? 502,
+      error.response?.statusMessage ?? "Unable to send the application"
+    );
   }
 };
 
