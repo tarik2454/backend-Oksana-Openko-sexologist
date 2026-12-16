@@ -8,7 +8,7 @@ const bot = new TelegramBot(BOT_TOKEN);
 
 const addNewApplication = async (req, res) => {
   try {
-    const { name, phone, service, format, question } = req.body;
+    const { name, phone, service, format, question = "" } = req.body;
     const message = ` <strong>Ім'я</strong>: ${name},
 <strong>Телефон</strong>: ${phone},
 <strong>Послуга</strong>: ${service},

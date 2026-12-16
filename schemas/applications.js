@@ -39,8 +39,7 @@ const addApplicationSchema = Joi.object({
       "any.required": '"Format" field is required',
       "any.only": `Format can only be of the following types: ${formatList} `,
     }),
-  question: Joi.string().min(0).max(1000).messages({
-    "string.min": `"question" should have a minimum length of {#limit}`,
+  question: Joi.string().allow("").max(1000).messages({
     "string.max": `"question" should have a maximum length of {#limit}`,
   }),
 });
